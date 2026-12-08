@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>💼 Job Application Tracker</h1>
+            <p>Track your job applications in one place</p>
+        </header>
+
+        <section class="dashboard">
+            <div class="stat-card">
+                <h3>Total Applications</h3>
+                <p id="totalCount">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Applied</h3>
+                <p id="appliedCount">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Interviews</h3>
+                <p id="interviewCount">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Selected</h3>
+                <p id="selectedCount">0</p>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Add Job Application</h2>
+
+            <form id="applicationForm">
+                <input type="text" id="company" placeholder="Company Name" required>
+
+                <input type="text" id="role" placeholder="Job Role" required>
+
+                <input type="date" id="dateApplied" required>
+
+                <select id="status" required>
+                    <option value="Applied">Applied</option>
+                    <option value="Interview">Interview</option>
+                    <option value="Rejected">Rejected</option>
+                    <option value="Selected">Selected</option>
+                </select>
+
+                <button type="submit" id="submitBtn">Add Application</button>
+            </form>
+        </section>
+
+        <section class="applications-section">
+            <h2>Your Applications</h2>
+
+            <div class="filters">
+                <input type="text" id="searchInput" placeholder="Search company or role...">
+
+                <select id="filterStatus">
+                    <option value="All">All Statuses</option>
+                    <option value="Applied">Applied</option>
+                    <option value="Interview">Interview</option>
+                    <option value="Rejected">Rejected</option>
+                    <option value="Selected">Selected</option>
+                </select>
+            </div>
+
+            <div id="applicationsContainer">
+                <!-- Applications will appear here -->
+            </div>
+        </section>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
